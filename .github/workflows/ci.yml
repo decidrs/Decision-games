@@ -18,3 +18,5 @@ jobs:
       - run: ./scripts/get-pocketbase.sh .pb
       - run: PB_BIN=$PWD/.pb/pocketbase pnpm -r test
       - run: pnpm --filter @games/web build
+      - run: sudo apt-get update -q && sudo apt-get install -y -q age
+      - run: PB_BIN=$PWD/.pb/pocketbase ./scripts/backup/selftest.sh

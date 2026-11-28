@@ -1,0 +1,36 @@
+name: Games database backup
+# Daily off-box backup of the games' own PocketBase, with a restore proof, encrypted to Daniel's age key.
+# Runs only once configured: repository variable GAMES_BACKUP_ENABLED=true, AGE_RECIPIENT set, and
+# secrets GAMES_PB_URL, GAMES_PB_BACKUP_EMAIL, GAMES_PB_BACKUP_PASSWORD. Start gate (ruled 28 Nov 2026):
+# no real player data until this has run green and a restore has been proven.
+on:
+  schedule:
+    - cron: "30 3 * * *"
+  workflow_dispatch:
+concurrency:
+  group: games-backup
+  cancel-in-progress: false
+jobs:
+  backup:
+    if: vars.GAMES_BACKUP_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -y -q age
+      - run: ./scripts/get-pocketbase.sh .pb
+      - name: Back up, prove the restore, encrypt
+        env:
+          PB_URL: ${{ secrets.GAMES_PB_URL }}
+          PB_BACKUP_EMAIL: ${{ secrets.GAMES_PB_BACKUP_EMAIL }}
+          PB_BACKUP_PASSWORD: ${{ secrets.GAMES_PB_BACKUP_PASSWORD }}
+          AGE_RECIPIENT: ${{ vars.AGE_RECIPIENT }}
+          PB_BIN: ${{ github.workspace }}/.pb/pocketbase
+          OUT_DIR: ${{ runner.temp }}/backup
+        run: ./scripts/backup/backup.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: games-backup-${{ github.run_id }}
+          path: ${{ runner.temp }}/backup/
+          retention-days: 35
+          if-no-files-found: error
