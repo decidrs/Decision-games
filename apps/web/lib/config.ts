@@ -1,4 +1,4 @@
-// Names are config, never hard-coded: clearance is pending (Tin Meteor, Outlier).
+// Names approved 5 Dec 2026 (Tin Meteor, Outlier). Kept in config so a rename is one change.
 export const config = {
   studioName: process.env.STUDIO_NAME ?? "Tin Meteor",
   gameName: process.env.GAME_NAME ?? "Outlier",

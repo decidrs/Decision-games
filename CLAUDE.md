@@ -1,6 +1,6 @@
 # decision-games: doctrine
 
-Games by the studio (name held in config; currently Tin Meteor), starting with Outlier (The Daily Call).
+Games by Tin Meteor, starting with Outlier (The Daily Call), styled "Outlier by Tin Meteor".
 Strateriq Ltd is the company and data controller. British English.
 
 ## Separation (Daniel's standing rule, 11 Nov 2026)
@@ -18,7 +18,7 @@ player-initiated export, never a shared table or login.
 6. No Baseline content in any game (honesty firewall).
 
 ## Names
-Studio and game names come from config, never hard-coded: clearance is pending.
+Names approved by Daniel on 5 Dec 2026. They still come from config, so a rename is one change. Domains and store listings are Daniel's to register.
 
 ## Hosting (pre-live)
 MVP Lab pattern: Next.js + TypeScript app and a dedicated PocketBase (pinned 0.39.7), migrations in the
