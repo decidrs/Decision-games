@@ -1,6 +1,11 @@
 # decision-games: doctrine
 
-Games by Tin Meteor, starting with Outlier (The Daily Call), styled "Outlier by Tin Meteor".
+Tin Meteor's shared backend: accounts, research consent, append-only event store and backups.
+Plan v0.5 (approved 6 Dec 2026): Decidrs develops each game; Tin Meteor publishes a standalone copy
+taken at a tagged version, on Android and iOS. Tin Meteor does not design or build its own games.
+Paused, not deleted: the Outlier (Daily Call) game build and packages/scoring-core (dc-1). apps/web is a
+lab test harness for the spine only; do not grow it into a game. Not yet ruled (do not build): the
+pseudonymous per-player feed key and emitting the Decidrs game.events/1 record.
 Strateriq Ltd is the company and data controller. British English.
 
 ## Separation (Daniel's standing rule, 11 Nov 2026)
